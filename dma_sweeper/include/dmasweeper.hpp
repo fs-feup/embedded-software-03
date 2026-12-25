@@ -59,8 +59,8 @@ static DMAMEM volatile sample_t __dma_buffer[__DMA_BUFFERS_N]
 											[__SAMPLES_PER_PIN_N][__PINS_N]{};
 
 bool __using_working_samples{};
-bool __working_samples_new_available{false};
-uint32_t __working_samples[__SAMPLES_PER_PIN_N][__PINS_N]{};
+bool __working_buffer_new_available{false};
+uint32_t __working_buffer[__SAMPLES_PER_PIN_N][__PINS_N]{};
 
 uint64_t __sample_i = 0;
 void __dma_reader_major_loop() {
@@ -80,7 +80,7 @@ void __dma_reader_major_loop() {
 			sizeof(__dma_buffer[filled_buffer_i])
 		);
 
-		__working_samples_new_available = true;
+		__working_buffer_new_available = true;
 	}
 }
 
@@ -227,12 +227,12 @@ void init() {
 void start() { __start_adc(); }
 
 WorkingBufferHandle get() {
-	__working_samples_new_available = false;
+	__working_buffer_new_available = false;
 	return WorkingBufferHandle(
 		(sample_t *)__working_samples, &__using_working_samples
 	);
 }
 
-bool available() { return __working_samples_new_available; }
+bool available() { return __working_buffer_new_available; }
 
 }; // namespace Sweeper
