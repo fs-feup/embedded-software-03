@@ -19,8 +19,8 @@ The following results were observed on a Teensy 4.1 board, by compiling this exa
 |                 32 |                 53013 |                  1657 |                603625.5258 |
 |                 16 |                 26506 |                  1657 |                603636.9124 |
 
-[^1] — elapsed time between one buffer becoming available and the next.\
-[^2] — average sampling time, obtained by dividing `Buffer Time` by `Samples per Buffer`.\
-[^3] — how frequently new samples are taken, obtained with (1/`Sample Time`)*10^9.
+[^1]: elapsed time between one buffer becoming available and the next.
+[^2]: average sampling time, obtained by dividing `Buffer Time` by `Samples per Buffer`.
+[^3]: how frequently new samples are taken, obtained with (1/`Sample Time`)*10^9.
 
 As expected, frequency remains the same throughout buffer sizes. These results should be representative of real-world usage, so long as the working buffer is never locked for longer than `Buffer Time`.
