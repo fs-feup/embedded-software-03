@@ -2,6 +2,8 @@
 
 Samples ADC at very high rates on multiple pins using DMA on Teensy 4.0/4.1.
 
+See [this example](examples/timing) for an idea of real-world sampling rates when using this library.
+
 ### ⚡ Usage
 
 #### Configuration
