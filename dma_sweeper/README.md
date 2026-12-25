@@ -9,6 +9,10 @@ Samples ADC at very high rates on multiple pins using DMA on Teensy 4.0/4.1.
 Two macros are used to configure this library:
 
 - `SWEEPER_PINS` expands to a brace-enclosed initializer list of analog pin identifiers to read (e.g. `{A1, A2, A3, A4}`). Readings inside each sample group are ordered according to the order of this list.
+
+> [!WARNING]
+> `SWEEPER_PINS` must contain a power-of-two number of pins.
+
 - `SWEEPER_SAMPLES_PER_PIN_N` defines the number of samples taken for each pin (i.e. number of sample groups per working buffer).
 
 #### Initialization
