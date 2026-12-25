@@ -1,0 +1,9 @@
+# ignore everything
+*
+
+# except:
+!/.gitignore
+!/README.md
+!/src/
+!/src/**
+!/platformio.ini
