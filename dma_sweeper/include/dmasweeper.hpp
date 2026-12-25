@@ -58,7 +58,7 @@ static DMAMEM volatile uint8_t __switcher_source_buffer[__PINS_N]{};
 static DMAMEM volatile sample_t __dma_buffer[__DMA_BUFFERS_N]
 											[__SAMPLES_PER_PIN_N][__PINS_N]{};
 
-bool __using_working_samples{};
+bool __using_working_buffer{};
 bool __working_buffer_new_available{false};
 uint32_t __working_buffer[__SAMPLES_PER_PIN_N][__PINS_N]{};
 
@@ -66,7 +66,7 @@ uint64_t __sample_i = 0;
 void __dma_reader_major_loop() {
 	DMA_CINT = __dma_reader.channel;
 	__sample_i = (__sample_i + 1) % (__SAMPLES_PER_PIN_N * __DMA_BUFFERS_N);
-	if (!__using_working_samples && (__sample_i % __SAMPLES_PER_PIN_N) == 0) {
+	if (!__using_working_buffer && (__sample_i % __SAMPLES_PER_PIN_N) == 0) {
 		size_t filled_buffer_i =
 			(((__sample_i / __SAMPLES_PER_PIN_N) + __DMA_BUFFERS_N - 1) %
 			 __DMA_BUFFERS_N);
