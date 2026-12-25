@@ -4,6 +4,8 @@
 # except:
 !/.gitignore
 
+!/README.md
+
 !/include/
 !/include/**
 
