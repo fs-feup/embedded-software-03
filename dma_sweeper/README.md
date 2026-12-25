@@ -8,7 +8,7 @@ Samples ADC at very high rates on multiple pins using DMA on Teensy 4.0/4.1.
 
 Two macros are used to configure this library:
 
-- `SWEEPER_PINS` expands to a brace-enclosed initializer list of analog pin identifiers to read (e.g. `{A1, A2, A3, A4}`). Readings inside each sample group are ordered according to the order of this list.
+- `SWEEPER_PINS` expands to a brace-enclosed initializer list of analog pin identifiers to read from (e.g. `{A1, A2, A3, A4}`). Readings inside each sample group are ordered according to the order of this list.
 
 > [!WARNING]
 > `SWEEPER_PINS` must contain a power-of-two number of pins.
@@ -39,12 +39,12 @@ The **Switcher** channel is triggered after each iteration of the **Reader** cha
 
 #### **Reader** channel
 
-Takes the value in the `R0` (latest conversion) register and copies it to the main buffer in RAM2 (`__dma_buffer`) on every minor loop iteration.
+Takes the value in the `R0` (latest conversion) register of the ADC and copies it to the main buffer in RAM2 (`__dma_buffer`) on every minor loop iteration.
 
 The main buffer is made up of two equal halves. The DMA writes to the buffer sequentially from start to finish, and triggers a conditional copy to a working buffer (`__working_buffer`) every time it completes one of the halves.
 
 The copy from the just-filled half of `__dma_buffer` to `__working_buffer` only happens if the `__using_working_buffer` flag is `false`. Using a working buffer ensures processing is always performed on one full and continuous array of samples.
 
-Combined with the **Switcher** channel, the resulting samples are written to memory in **sample groups**, with each group containing one sample from each pin.
+Combined with the **Switcher** channel, the resulting samples are written to memory in **sample groups**, with each group containing one sample from each pin, in the same order as configured in `SWEEPER_PINS`.
 
-The **Reader** channel is triggered through the DMAMUX by the ADC itself after each conversion.
+The **Reader** channel is triggered by the ADC itself after each conversion, through the DMAMUX.
