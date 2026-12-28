@@ -1,0 +1,15 @@
+# ignore everything
+*
+
+# except:
+!/.gitignore
+
+!/README.md
+
+!/include/
+!/include/**
+
+!/examples
+!/examples/**
+
+!/library.json
