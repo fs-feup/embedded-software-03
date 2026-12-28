@@ -1,4 +1,4 @@
-# Embedded Software 02 Repository
+# Embedded Software 03 Repository
 
 This repository holds the code that runs in the embedded platforms of the FS FEUP 03 prototype.
 
